@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success Stories | Minimalist Inspiration</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f3f4f6;
+            --card-bg: #ffffff;
+            --primary: #1f2937;
+            --accent-ent: #0891b2; /* Blue-green for Entrepreneurs */
+            --accent-stu: #8b5cf6; /* Purple for Students */
+            --accent-ath: #ea580c; /* Orange for Athletes */
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding-bottom: 50px;
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            font-weight: 400;
+        }
+
+        /* --- Navigation --- */
+        .nav-container {
+            max-width: 1200px;
+            margin: -35px auto 40px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 0 20px;
+        }
+
+        .btn {
+            background: white;
+            border: 1px solid #e5e7eb;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            color: var(--text-muted);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+
+        .btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* --- Grid & Cards --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid #f1f5f9;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+        }
+
+        /* Initial Avatar */
+        .avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 25px;
+            background: var(--accent-ent);
+        }
+
+        .card h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .story-content {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            text-align: justify;
+        }
+
+        /* Lesson Section */
+        .lesson-box {
+            margin-top: auto;
+            background-color: #f9fafb;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #d1d5db;
+        }
+
+        .lesson-box span {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #9ca3af;
+            margin-bottom: 5px;
+        }
+
+        .lesson-box p {
+            font-weight: 600;
+            font-style: italic;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        /* Color variants for categories */
+        .ent .avatar { background: var(--accent-ent); }
+        .ent .lesson-box { border-left-color: var(--accent-ent); }
+        
+        .stu .avatar { background: var(--accent-stu); }
+        .stu .lesson-box { border-left-color: var(--accent-stu); }
+        
+        .ath .avatar { background: var(--accent-ath); }
+        .ath .lesson-box { border-left-color: var(--accent-ath); }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; }
+            .stories-grid { grid-template-columns: 1fr; }
+            .nav-container { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Success Stories</h1>
+        <p>Short chronicles of grit, persistence, and achievement.</p>
+    </header>
+
+    <div class="nav-container">
+        <button class="btn active" onclick="updateView('entrepreneurs', this)">Entrepreneurs</button>
+        <button class="btn" onclick="updateView('students', this)">Students</button>
+        <button class="btn" onclick="updateView('athletes', this)">Athletes</button>
+    </div>
+
+    <div class="container">
+        <div id="stories-grid" class="stories-grid">
+            <!-- Content injected here -->
+        </div>
+    </div>
+
+    <script>
+        const data = {
+            entrepreneurs: [
+                {
+                    name: "Ratan Tata",
+                    story: "Ratan Tata, the former chairman of the Tata Group, is widely respected for his humility and ethical business practices. He took the helm of the group in 1991 and transformed it into a global enterprise through strategic international acquisitions. Despite the challenges of the Nano car project, his vision was always centered on providing solutions for the common man. He has dedicated over 65% of his wealth to social causes through Tata Trusts. Even in his 80s, he remains a key figure in mentoring India's startup ecosystem and promoting innovation. His leadership during the 2008 Mumbai attacks cemented his status as a compassionate national icon.",
+                    lesson: "Never compromise on your ethics, as trust is the most valuable currency in business."
+                },
+                {
+                    name: "Elon Musk",
+                    story: "Elon Musk is a South African-born entrepreneur who risked his entire fortune on SpaceX and Tesla. In 2008, both his companies were on the verge of bankruptcy, and he was living on loans from friends. He personally worked on the engineering challenges of rocket design and electric vehicle production. Today, SpaceX is the leader in private space travel, and Tesla has revolutionized the global auto industry. Musk's work ethic involves 100-hour work weeks and a focus on solving the biggest problems facing humanity. He continues to push boundaries with satellite internet and neural technology.",
+                    lesson: "When something is important enough, you do it even if the odds are not in your favor."
+                },
+                {
+                    name: "Oprah Winfrey",
+                    story: "Oprah Winfrey was born into extreme poverty in rural Mississippi and faced a traumatic upbringing. She found her voice in radio and television, eventually launching 'The Oprah Winfrey Show'. She transformed the talk-show format into a platform for literature, mental health, and personal growth. As the first Black female billionaire, she built a media empire that includes magazines and a television network. Her philanthropy has built schools and supported thousands of underprivileged students. Her life is a masterclass in how self-belief and communication can bridge the gap between poverty and power.",
+                    lesson: "Turn your wounds into wisdom and your challenges into fuel for your journey."
+                },
+                {
+                    name: "Jeff Bezos",
+                    story: "Jeff Bezos started Amazon in his garage as an online bookstore during the early days of the internet. He was criticized for years as the company prioritized long-term growth and customer experience over short-term profits. Bezos maintained a 'Day 1' mentality, ensuring the company never became stagnant or satisfied with current success. Today, Amazon is the world's largest online retailer and a leader in cloud computing. His journey from packing boxes himself to leading a global workforce shows the power of persistence. He has since expanded into space exploration with Blue Origin.",
+                    lesson: "A brand for a company is like a reputation for a person. You earn it by doing hard things well."
+                },
+                {
+                    name: "Steve Jobs",
+                    story: "Steve Jobs was the visionary behind Apple, but he was famously fired from the company he started. Instead of quitting, he founded NeXT and Pixar, redefining computer animation. He returned to Apple in 1997 when the company was weeks away from bankruptcy and led a historic turnaround. Under his leadership, Apple created the iMac, iPod, iPhone, and iPad, changing human interaction with technology. His obsession with design and simplicity created the world's most valuable brand. He proved that a person's unique vision can truly disrupt multiple industries simultaneously.",
+                    lesson: "Your time is limited, so don't waste it living someone else's life."
+                }
+            ],
+            students: [
+                {
+                    name: "Malala Yousafzai",
+                    story: "Malala was a student in Pakistan who advocated for the right of girls to go to school. Even after surviving an assassination attempt at the age of 15, she refused to be silenced. She continued her education in the UK while becoming a global spokesperson for education rights. She became the youngest person to ever win the Nobel Peace Prize while still a student herself. She successfully graduated from the University of Oxford, proving that academic excellence and activism can coexist. Her foundation continues to fund girls' education projects across the world.",
+                    lesson: "One child, one teacher, one book, and one pen can change the world."
+                },
+                {
+                    name: "Boyan Slat",
+                    story: "Boyan Slat was 16 years old when he went diving in Greece and saw more plastic than fish. For his high school science project, he designed a system that used ocean currents to collect plastic. He dropped out of his university engineering degree to start 'The Ocean Cleanup' foundation. Using crowdfunding, he raised millions to turn his student vision into a massive global operation. Today, his systems are clearing the Great Pacific Garbage Patch, showing that a student's curiosity can solve the world's biggest environmental crises.",
+                    lesson: "Don't wait for others to solve the problems you can see yourself."
+                },
+                {
+                    name: "Gitanjali Rao",
+                    story: "Gitanjali Rao was named Time's first-ever 'Kid of the Year' for her work as a student scientist. At the age of 11, she invented a device to detect lead in drinking water using carbon nanotubes. She followed this with an AI-based app to detect cyberbullying in its early stages. Despite her young age, she balances her school curriculum with conducting workshops for students worldwide. She believes that students should be viewed as innovators rather than just learners. Her goal is to create a global community of young problem-solvers using STEM education.",
+                    lesson: "Observation and curiosity are the first steps to changing the world."
+                }
+            ],
+            athletes: [
+                {
+                    name: "Virat Kohli",
+                    story: "Virat Kohli is the definition of professional discipline in modern sports. Early in his career, he lost his father during a critical match, but he stayed on the ground to save his team before attending the funeral. This mental strength defined his path to becoming one of the greatest batsmen in cricket history. He transformed his fitness standards, setting a benchmark for athletes worldwide. His intensity on the field is matched by his focus on technique and consistency. He has broken numerous world records, proving that talent alone is nothing without relentless hard work.",
+                    lesson: "Self-belief and hard work will always earn you success, no matter the obstacles."
+                },
+                {
+                    name: "Rohit Sharma",
+                    story: "Rohit Sharma's journey is a story of resilience and timing. After being heart-broken by his exclusion from the 2011 World Cup squad, he reinvented his game to become a world-class opener. He is the only player to score three double centuries in ODI cricket and has led India to major titles as a captain. Known as the 'Hitman' for his effortless six-hitting ability, he combines calm leadership with explosive batting. His career shows that setbacks are just preparations for bigger comebacks. He remains one of the most respected and selfless figures in international sports.",
+                    lesson: "Your current situation is never your final destination. Keep moving forward."
+                },
+                {
+                    name: "AB de Villiers",
+                    story: "AB de Villiers, known as 'Mr. 360', changed the way cricket is played with his innovative shots. He was a multi-talented student athlete who excelled in rugby, tennis, and golf before choosing cricket. He holds the record for the fastest ODI century, reached in just 31 balls. His ability to hit any ball to any part of the ground made him a global icon. Beyond his skills, his humility and sportsmanship earned him fans in every country. He proved that staying true to your unique style can make you legendary in your field.",
+                    lesson: "Innovation and versatility are the keys to staying ahead in a competitive world."
+                },
+                {
+                    name: "Lionel Messi",
+                    story: "Lionel Messi was diagnosed with a growth hormone deficiency as a child in Argentina. When local clubs refused to pay for his medical treatment, he moved to Spain to join Barcelona's academy. He overcame his physical limitations to become the greatest footballer of all time, winning 8 Ballon d'Or awards. After years of losing international finals, he finally led Argentina to a World Cup victory in 2022. His story is about quiet persistence, family loyalty, and the magic that happens when you never stop chasing your dream.",
+                    lesson: "It takes years of hard work to become an overnight success."
+                },
+                {
+                    name: "Cristiano Ronaldo",
+                    story: "Cristiano Ronaldo grew up in a poor family in Madeira and left home at age 12 to pursue football. He faced bullying and a racing heart condition as a teenager but never let it stop his training. He is famously the first person to arrive at practice and the last to leave. This work ethic has allowed him to win 5 Champions League titles and become the highest goal-scorer in history. Even in his late 30s, his fitness levels remain elite. He is the ultimate example of how discipline can turn a person into a machine.",
+                    lesson: "Dedication and discipline are the bridge between goals and accomplishment."
+                },
+                {
+                    name: "Serena Williams",
+                    story: "Serena Williams started playing tennis on the public courts of Compton under her father's coaching. She faced racism, injuries, and life-threatening health complications but fought back to win 23 Grand Slam titles. Her power and mental toughness changed the face of women's tennis forever. Beyond the court, she has become a successful venture capitalist and a mother. She proved that you don't need a privileged background to reach the pinnacle of global sports. Her legacy is one of pure power and unyielding determination.",
+                    lesson: "I really think a champion is defined by how they recover from a fall."
+                },
+                {
+                    name: "Michael Jordan",
+                    story: "Michael Jordan was famously cut from his high school varsity team because he wasn't tall or skilled enough. He used that rejection as fuel to practice harder than anyone else. He went on to win 6 NBA championships and became a global cultural icon. He missed more than 9,000 shots in his career and lost almost 300 games, but he credits his success to those failures. His 'Mamba Mentality'—the drive to be better every day—is studied by athletes and business leaders alike. He is the standard for competitive greatness.",
+                    lesson: "I can accept failure, everyone fails at something. But I can't accept not trying."
+                },
+                {
+                    name: "Usain Bolt",
+                    story: "Usain Bolt suffered from scoliosis as a child, which made his back curved and his body prone to injury. Many experts thought he was too tall and gangly to be a top-tier sprinter. Bolt ignored the noise and used his long stride to shatter world records in the 100m and 200m. He won 8 Olympic Gold medals with a smile on his face, making sprinting look effortless. His story shows that physical challenges can be overcome with specialized training and a positive mindset. He remains the fastest human being in history.",
+                    lesson: "Don't limit your challenges. Challenge your limits."
+                }
+            ]
+        };
+
+        const grid = document.getElementById('stories-grid');
+
+        function getInitials(name) {
+            return name.split(' ').map(n => n[0]).join('');
+        }
+
+        function updateView(category, btn) {
+            // Update buttons
+            document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Category key for styling
+            const catKey = category.substring(0, 3);
+
+            // Render cards
+            grid.innerHTML = "";
+            data[category].forEach(item => {
+                const card = document.createElement('div');
+                card.className = `card ${catKey}`;
+                card.innerHTML = `
+                    <div class="avatar">${getInitials(item.name)}</div>
+                    <h2>${item.name}</h2>
+                    <p class="story-content">${item.story}</p>
+                    <div class="lesson-box">
+                        <span>Lesson Learned</span>
+                        <p>${item.lesson}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Default load
+        window.onload = () => {
+            updateView('entrepreneurs', document.querySelector('.btn'));
+        };
+    </script>
+</body>
+</html>
